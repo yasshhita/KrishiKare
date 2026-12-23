@@ -1,0 +1,25 @@
+{
+  "name": "krishikare",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agri e-commerce platform: farm produce, equipment rental and crop insurance",
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web -c green,yellow \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm start -w server",
+    "seed": "npm run seed -w server",
+    "test": "npm test -w server",
+    "bench": "npm run bench -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

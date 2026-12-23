@@ -1,0 +1,17 @@
+# Tells Render how to build and run the site. See docs/DEPLOY.md.
+services:
+  - type: web
+    name: krishikare
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false # Render asks for this value, so it never appears in the code
